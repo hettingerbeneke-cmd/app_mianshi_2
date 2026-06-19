@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>华虹半导体研发岗 · AI 学习助手</title>
+
+  <!-- PWA Meta -->
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AI学习助手">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Preload critical assets -->
+  <link rel="preload" href="js/ai-agent.js" as="script">
+  <link rel="preload" href="js/data.js" as="script">
+  <link rel="preload" href="js/app.js" as="script">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="logo">
+      <span class="icon">🔬</span>
+      <span>华虹半导体研发岗 · AI 学习助手</span>
+    </div>
+    <button class="settings-btn" id="settingsBtn" title="AI 设置">⚙️</button>
+  </div>
+
+  <!-- Nav Tabs -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-panel="home">
+      <span class="tab-icon">🏠</span>首页
+    </button>
+    <button class="nav-tab" data-panel="learning">
+      <span class="tab-icon">📘</span>学习答题
+    </button>
+    <button class="nav-tab" data-panel="interview">
+      <span class="tab-icon">📝</span>面试助手
+    </button>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+
+    <!-- ===== 首页面板 ===== -->
+    <div class="panel active" id="panel-home">
+      <div class="home-hero">
+        <h1>华虹半导体研发岗 · AI 学习助手</h1>
+        <p class="subtitle">助力华虹半导体（无锡）研发岗校招面试 — 系统学习 + 智能答题 + AI 评估</p>
+        <p class="subtitle" style="font-size:13px; color:var(--text-muted);">
+          覆盖半导体器件物理、CMOS工艺、BCD特色工艺、模拟电路等核心知识
+        </p>
+      </div>
+      <div class="home-cards">
+        <div class="home-card card-learning" data-target="learning">
+          <div class="card-icon">📘</div>
+          <h3>三天系统学习 & 答题助手</h3>
+          <p>基于华虹研发岗面试准备指南，包含3天知识卡片浏览 + 每日10道专项测验 + AI智能批改，助你快速掌握半导体核心知识。</p>
+          <span class="card-badge">30道精选题目 · AI批改</span>
+        </div>
+        <div class="home-card card-interview" data-target="interview">
+          <div class="card-icon">📝</div>
+          <h3>自我介绍 & 面试助手</h3>
+          <p>基于32道高频面试问题，包含自我介绍模板（含英文版）+ 闪卡学习 + AI模拟评估 + 随机抽题模拟面试。</p>
+          <span class="card-badge">32道面试题 · AI评估</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 学习答题面板 ===== -->
+    <div class="panel" id="panel-learning">
+      <!-- 知识卡片区域 -->
+      <div style="margin-bottom: 10px;">
+        <h2 style="font-size:20px; margin-bottom:16px;">📖 知识学习</h2>
+        <div class="sub-tabs">
+          <button class="sub-tab day-tab active" data-day="day1">第1天：半导体器件物理</button>
+          <button class="sub-tab day-tab" data-day="day2">第2天：CMOS工艺与模拟电路</button>
+          <button class="sub-tab day-tab" data-day="day3">第3天：华虹特色工艺与版图</button>
+        </div>
+        <div id="knowledgeContainer"></div>
+      </div>
+
+      <!-- 答题区域 -->
+      <div style="margin-bottom: 10px;">
+        <h2 style="font-size:20px; margin-bottom:16px;">📝 每日测验</h2>
+        <div class="sub-tabs">
+          <button class="sub-tab quiz-day-tab active" data-day="day1">第1天测验</button>
+          <button class="sub-tab quiz-day-tab" data-day="day2">第2天测验</button>
+          <button class="sub-tab quiz-day-tab" data-day="day3">第3天测验</button>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+
+      <!-- AI 批改面板 -->
+      <div class="ai-panel" id="learningAiPanel" style="display:none;">
+        <div class="ai-panel-header">
+          🤖 AI 智能批改
+          <span style="flex:1"></span>
+          <button class="btn btn-outline btn-sm" id="learningAiCancel">取消</button>
+        </div>
+        <div class="ai-response" id="learningAiResponse"></div>
+      </div>
+    </div>
+
+    <!-- ===== 面试助手面板 ===== -->
+    <div class="panel" id="panel-interview">
+      <div class="interview-layout">
+        <!-- 左侧边栏 -->
+        <div class="intro-sidebar">
+          <h3>📂 题目分类</h3>
+          <ul class="category-list">
+            <li class="category-item active" data-category="all">
+              全部题目 <span class="count">32</span>
+            </li>
+            <li class="category-item" data-category="自我介绍与个人背景">
+              自我介绍与背景 <span class="count">5</span>
+            </li>
+            <li class="category-item" data-category="半导体器件物理">
+              半导体器件物理 <span class="count">8</span>
+            </li>
+            <li class="category-item" data-category="CMOS工艺与版图">
+              CMOS工艺与版图 <span class="count">6</span>
+            </li>
+            <li class="category-item" data-category="模拟电路设计">
+              模拟电路设计 <span class="count">5</span>
+            </li>
+            <li class="category-item" data-category="华虹公司与行业认知">
+              华虹公司与行业 <span class="count">5</span>
+            </li>
+            <li class="category-item" data-category="情景模拟与综合素质">
+              情景模拟与综合 <span class="count">3</span>
+            </li>
+          </ul>
+          <div class="mastery-bar">
+            <h3>📊 学习进度</h3>
+            <div class="progress-bar">
+              <div class="fill" id="masteryFill" style="width:0%"></div>
+            </div>
+            <div id="masteryText" style="font-size:12px; color:var(--text-muted); margin-top:6px;">已掌握 0 / 32 题</div>
+          </div>
+        </div>
+
+        <!-- 右侧主区域 -->
+        <div>
+          <!-- 自我介绍区域 -->
+          <div class="intro-self-section">
+            <h3>🙋 自我介绍练习</h3>
+            <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm active" id="introStdBtn" onclick="document.getElementById('introText').textContent=document.getElementById('introStd').value">标准版（2分钟）</button>
+              <button class="btn btn-outline btn-sm" id="introShortBtn" onclick="document.getElementById('introText').textContent=document.getElementById('introShort').value">简洁版（1分钟）</button>
+              <button class="btn btn-outline btn-sm" id="introEnBtn" onclick="document.getElementById('introText').textContent=document.getElementById('introEn').value">英文版</button>
+            </div>
+            <input type="hidden" id="introStd" value="面试官好，我叫孟兼墨，今年21岁，来自苏州，是南京信息工程大学电子科学与技术专业的应届本科毕业生，预计2026年6月毕业。
+
+在学业方面，我主修了模拟电子技术、数字电子技术、固体物理与半导体物理、信号与系统等核心课程，对半导体器件物理和模拟电路设计有较系统的理论基础。在校期间，我学习态度认真，具备较强的逻辑思维和分析能力，能够独立查阅英文文献解决专业问题（已通过英语六级）。
+
+在实践方面，我在苏州纵苇科技完成为期近半年的实习，先后担任软件测试实习生和硬件实习生。软件测试期间，我负责产品功能测试与出机测试，编写安全手册草稿，按照公司规定的测试规程开展测试工作，输出测试报告，建立问题追踪记录。转岗硬件实习后，我协助完成固件/驱动测试，完成错误复现与问题定位，在研发工程师指导下复现异常现象，记录问题现象与排查过程。这段经历让我从'后端'视角理解了芯片从设计到量产的完整链条，也让我深刻认识到研发环节的设计决策会直接影响后期测试的复杂度和产品的良率——这正是我希望从测试转向研发方向的根本原因。
+
+华虹集团是国内特色工艺代工的龙头企业，在BCD工艺、嵌入式存储、功率器件等领域有很强的技术积累，我非常认同华虹'特色工艺IDM+'的战略定位。我非常希望能够加入华虹无锡的研发团队，在半导体工艺和电路设计方向深耕发展。谢谢！">
+            <input type="hidden" id="introShort" value="面试官好，我叫孟兼墨，来自南京信息工程大学电子科学与技术专业，预计2026年6月毕业。在校期间，我系统学习了模拟电子技术、半导体物理、固体物理、数字电子技术等核心课程，对半导体器件和模拟电路有比较扎实的理论基础。我曾在苏州纵苇科技完成为期半年的实习，先后参与了软件测试和硬件测试工作，这段经历让我对芯片产品的测试流程、异常分析和问题追踪有了深入理解，也让我认识到研发环节对整个产品生命周期的决定性影响——这正是我希望从测试转向研发方向的原因。华虹是国内领先的特色工艺代工厂，我非常希望能加入华虹的研发团队，在这个平台上深耕半导体工艺和电路设计。谢谢！">
+            <input type="hidden" id="introEn" value="Good morning/afternoon. My name is Meng Jianmo, and I am a senior student majoring in Electronic Science and Technology at Nanjing University of Information Science and Technology, expected to graduate in June 2026.
+
+During my undergraduate studies, I have built a solid foundation in analog electronics, semiconductor physics, solid-state physics, and digital electronics. I have a strong interest in semiconductor device physics and analog integrated circuit design. I also passed CET-6, which enables me to read English technical literature fluently.
+
+I completed a six-month internship at Suzhou Zongwei Technology, where I worked as both a software testing intern and a hardware testing intern. This experience gave me a practical understanding of chip product testing flows, anomaly analysis, and issue tracking. More importantly, it made me realize how critical the R&D phase is to the entire product lifecycle — which is exactly why I am passionate about transitioning from testing to R&D.
+
+HHGrace is a leading specialty foundry in China with strong expertise in BCD, embedded memory, and power devices. I am very excited about the opportunity to join your R&D team in Wuxi and contribute to the development of semiconductor process technologies. Thank you!">
+            <div class="intro-text" id="introText">面试官好，我叫孟兼墨，今年21岁，来自苏州，是南京信息工程大学电子科学与技术专业的应届本科毕业生，预计2026年6月毕业。
+
+在学业方面，我主修了模拟电子技术、数字电子技术、固体物理与半导体物理、信号与系统等核心课程，对半导体器件物理和模拟电路设计有较系统的理论基础。在校期间，我学习态度认真，具备较强的逻辑思维和分析能力，能够独立查阅英文文献解决专业问题（已通过英语六级）。
+
+在实践方面，我在苏州纵苇科技完成为期近半年的实习，先后担任软件测试实习生和硬件实习生。软件测试期间，我负责产品功能测试与出机测试，编写安全手册草稿，按照公司规定的测试规程开展测试工作，输出测试报告，建立问题追踪记录。转岗硬件实习后，我协助完成固件/驱动测试，完成错误复现与问题定位，在研发工程师指导下复现异常现象，记录问题现象与排查过程。这段经历让我从'后端'视角理解了芯片从设计到量产的完整链条，也让我深刻认识到研发环节的设计决策会直接影响后期测试的复杂度和产品的良率——这正是我希望从测试转向研发方向的根本原因。
+
+华虹集团是国内特色工艺代工的龙头企业，在BCD工艺、嵌入式存储、功率器件等领域有很强的技术积累，我非常认同华虹'特色工艺IDM+'的战略定位。我非常希望能够加入华虹无锡的研发团队，在半导体工艺和电路设计方向深耕发展。谢谢！</div>
+            <div class="timer">
+              <button class="btn btn-outline btn-sm" id="startTimer">▶ 开始计时</button>
+              <button class="btn btn-outline btn-sm" id="resetTimer">↺ 重置</button>
+              <span id="timerDisplay">00:00</span>
+            </div>
+          </div>
+
+          <!-- 模拟面试入口 -->
+          <div style="margin-bottom:16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-ai" id="startMock">🤖 开始 AI 模拟面试</button>
+            <span style="font-size:13px; color:var(--text-muted);">随机抽取5道题，AI面试官实时评价</span>
+          </div>
+          <div id="mockInterviewContainer"></div>
+
+          <!-- 面试闪卡区域 -->
+          <h3 style="font-size:17px; margin-bottom:12px;">🎴 面试闪卡（点击翻转查看答案）</h3>
+          <div class="flashcard-container" id="flashcardContainer">
+            <p style="color:var(--text-muted); text-align:center; padding:20px;">加载中...</p>
+          </div>
+
+          <!-- AI 评估面板 -->
+          <div class="ai-panel" id="interviewAiPanel" style="display:none;">
+            <div class="ai-panel-header">
+              🤖 AI 面试评估
+              <span style="flex:1"></span>
+              <button class="btn btn-outline btn-sm" id="interviewAiCancel">取消</button>
+            </div>
+            <div class="ai-response" id="interviewAiResponse"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <h3>⚙️ AI 模型配置</h3>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+        使用 OpenAI 兼容格式，支持 DeepSeek 等大模型。配置自动保存到浏览器本地。
+      </p>
+      <div class="form-group">
+        <label>API Base URL</label>
+        <input type="text" id="baseUrlInput" placeholder="https://api.deepseek.com">
+        <small style="color:var(--text-muted); font-size:11px;">示例: https://api.deepseek.com 或自定义代理地址（自动补充 /v1）</small>
+      </div>
+      <div class="form-group">
+        <label>API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="sk-...">
+      </div>
+      <div id="connectionStatus"></div>
+      <div class="btn-row">
+        <button class="btn btn-outline" id="testConnection">🔍 测试连接</button>
+        <button class="btn btn-outline" id="closeSettings">取消</button>
+        <button class="btn btn-primary" id="saveSettings">💾 保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/ai-agent.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('SW registered:', reg.scope))
+          .catch((err) => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>

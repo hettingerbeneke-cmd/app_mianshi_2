@@ -1,0 +1,23 @@
+{
+  "name": "华虹半导体研发岗 · AI学习助手",
+  "short_name": "AI学习助手",
+  "description": "华虹半导体（无锡）研发岗校招面试备考工具，覆盖半导体器件物理、CMOS工艺、模拟电路等核心知识",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0e17",
+  "theme_color": "#0a0e17",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔬</text></svg>",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔬</text></svg>",
+      "type": "image/svg+xml",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    }
+  ]
+}
